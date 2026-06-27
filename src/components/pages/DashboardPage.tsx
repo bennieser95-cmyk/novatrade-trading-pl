@@ -269,7 +269,7 @@ export default function DashboardPage({ onNavigate }: DashboardPageProps) {
                 {holdings.length === 0 ? (
                   <div className="text-center py-12">
                     <ChartLine size={48} className="mx-auto text-muted-foreground mb-4" weight="thin" />
-                    <h3 className="text-lg font-semibold mb-2">Noch keine Positionen</h3>
+                    <h3 className="text-lg font-semibold mb-2">Noch keine Anlagen</h3>
                     <p className="text-muted-foreground mb-6">
                       Starte jetzt mit deiner ersten Investition
                     </p>

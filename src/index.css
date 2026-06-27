@@ -81,3 +81,18 @@
   backdrop-filter: blur(12px);
   border: 1px solid oklch(0.95 0.01 270);
 }
+
+@keyframes marquee {
+  0% {
+    transform: translateX(0);
+  }
+  100% {
+    transform: translateX(-50%);
+  }
+}
+
+.animate-marquee {
+  animation: marquee 30s linear infinite;
+  display: flex;
+  gap: 2rem;
+}

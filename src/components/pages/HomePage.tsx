@@ -133,11 +133,11 @@ export default function HomePage({ onNavigate }: HomePageProps) {
         </div>
       </section>
 
-      <section className="py-6 bg-muted/30 border-y border-border">
+      <section className="py-6 bg-muted/30 border-y border-border overflow-hidden">
         <div className="container mx-auto px-4">
-          <div className="flex overflow-x-auto gap-8 pb-2 scrollbar-hide">
-            {tickerItems.map((item) => (
-              <div key={item.ticker} className="flex items-center gap-3 min-w-fit">
+          <div className="flex gap-8 animate-marquee">
+            {[...tickerItems, ...tickerItems].map((item, index) => (
+              <div key={`${item.ticker}-${index}`} className="flex items-center gap-3 min-w-fit">
                 <div className="text-sm">
                   <span className="font-semibold">{item.ticker}</span>
                   <span className="text-muted-foreground ml-2">{item.name}</span>
