@@ -2,15 +2,20 @@ import { useState } from 'react'
 import { PageRoute } from '@/types'
 import { Button } from '@/components/ui/button'
 import { Sheet, SheetContent, SheetTrigger } from '@/components/ui/sheet'
-import { List, X } from '@phosphor-icons/react'
+import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar'
+import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuSeparator, DropdownMenuTrigger } from '@/components/ui/dropdown-menu'
+import { List, User, ChartLine, Gear, SignOut } from '@phosphor-icons/react'
+import { useKV } from '@github/spark/hooks'
 
 interface HeaderProps {
   currentPage: PageRoute
   onNavigate: (page: PageRoute) => void
+  isLoggedIn?: boolean
 }
 
-export default function Header({ currentPage, onNavigate }: HeaderProps) {
+export default function Header({ currentPage, onNavigate, isLoggedIn = false }: HeaderProps) {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false)
+  const [, setIsLoggedIn] = useKV<boolean>('is-logged-in', false)
 
   const navLinks = [
     { label: 'Märkte', page: 'markets' as PageRoute },
@@ -23,6 +28,11 @@ export default function Header({ currentPage, onNavigate }: HeaderProps) {
   const handleNavClick = (page: PageRoute) => {
     onNavigate(page)
     setMobileMenuOpen(false)
+  }
+
+  const handleLogout = () => {
+    setIsLoggedIn(false)
+    handleNavClick('home')
   }
 
   return (
@@ -55,18 +65,64 @@ export default function Header({ currentPage, onNavigate }: HeaderProps) {
         </nav>
 
         <div className="hidden md:flex items-center space-x-3">
-          <Button
-            variant="ghost"
-            onClick={() => handleNavClick('login')}
-          >
-            Login
-          </Button>
-          <Button
-            onClick={() => handleNavClick('register')}
-            className="bg-primary hover:bg-primary/90"
-          >
-            Jetzt starten
-          </Button>
+          {isLoggedIn ? (
+            <>
+              <Button
+                variant="ghost"
+                onClick={() => handleNavClick('dashboard')}
+                className={currentPage === 'dashboard' ? 'bg-muted' : ''}
+              >
+                <ChartLine weight="bold" className="mr-2" />
+                Dashboard
+              </Button>
+              <DropdownMenu>
+                <DropdownMenuTrigger asChild>
+                  <button className="h-9 w-9 rounded-full ring-2 ring-border hover:ring-primary transition-all">
+                    <Avatar className="h-9 w-9">
+                      <AvatarImage src="" />
+                      <AvatarFallback className="bg-primary text-primary-foreground">
+                        MM
+                      </AvatarFallback>
+                    </Avatar>
+                  </button>
+                </DropdownMenuTrigger>
+                <DropdownMenuContent align="end" className="w-56">
+                  <DropdownMenuItem onClick={() => handleNavClick('dashboard')}>
+                    <ChartLine className="mr-2" weight="bold" />
+                    Dashboard
+                  </DropdownMenuItem>
+                  <DropdownMenuItem>
+                    <User className="mr-2" weight="bold" />
+                    Profil
+                  </DropdownMenuItem>
+                  <DropdownMenuItem>
+                    <Gear className="mr-2" weight="bold" />
+                    Einstellungen
+                  </DropdownMenuItem>
+                  <DropdownMenuSeparator />
+                  <DropdownMenuItem onClick={handleLogout} className="text-destructive">
+                    <SignOut className="mr-2" weight="bold" />
+                    Abmelden
+                  </DropdownMenuItem>
+                </DropdownMenuContent>
+              </DropdownMenu>
+            </>
+          ) : (
+            <>
+              <Button
+                variant="ghost"
+                onClick={() => handleNavClick('login')}
+              >
+                Login
+              </Button>
+              <Button
+                onClick={() => handleNavClick('register')}
+                className="bg-primary hover:bg-primary/90"
+              >
+                Jetzt starten
+              </Button>
+            </>
+          )}
         </div>
 
         <Sheet open={mobileMenuOpen} onOpenChange={setMobileMenuOpen}>
@@ -104,19 +160,42 @@ export default function Header({ currentPage, onNavigate }: HeaderProps) {
               </nav>
 
               <div className="flex flex-col space-y-2 pt-4 border-t">
-                <Button
-                  variant="outline"
-                  onClick={() => handleNavClick('login')}
-                  className="w-full"
-                >
-                  Login
-                </Button>
-                <Button
-                  onClick={() => handleNavClick('register')}
-                  className="w-full bg-primary hover:bg-primary/90"
-                >
-                  Jetzt starten
-                </Button>
+                {isLoggedIn ? (
+                  <>
+                    <Button
+                      variant="outline"
+                      onClick={() => handleNavClick('dashboard')}
+                      className="w-full"
+                    >
+                      <ChartLine weight="bold" className="mr-2" />
+                      Dashboard
+                    </Button>
+                    <Button
+                      variant="outline"
+                      onClick={handleLogout}
+                      className="w-full text-destructive hover:text-destructive"
+                    >
+                      <SignOut weight="bold" className="mr-2" />
+                      Abmelden
+                    </Button>
+                  </>
+                ) : (
+                  <>
+                    <Button
+                      variant="outline"
+                      onClick={() => handleNavClick('login')}
+                      className="w-full"
+                    >
+                      Login
+                    </Button>
+                    <Button
+                      onClick={() => handleNavClick('register')}
+                      className="w-full bg-primary hover:bg-primary/90"
+                    >
+                      Jetzt starten
+                    </Button>
+                  </>
+                )}
               </div>
             </div>
           </SheetContent>

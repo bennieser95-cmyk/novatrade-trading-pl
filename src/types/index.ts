@@ -7,6 +7,7 @@ export type PageRoute =
   | 'help'
   | 'login'
   | 'register'
+  | 'dashboard'
   | 'legal-imprint'
   | 'legal-privacy'
   | 'legal-risk';
@@ -43,4 +44,34 @@ export interface PricingTier {
   description: string;
   features: string[];
   highlighted?: boolean;
+}
+
+export interface PortfolioHolding {
+  id: string;
+  asset: Asset;
+  shares: number;
+  avgBuyPrice: number;
+  currentValue: number;
+  totalReturn: number;
+  totalReturnPercent: number;
+}
+
+export interface Transaction {
+  id: string;
+  type: 'buy' | 'sell';
+  asset: Asset;
+  shares: number;
+  price: number;
+  total: number;
+  date: Date;
+  status: 'completed' | 'pending' | 'cancelled';
+}
+
+export interface UserProfile {
+  name: string;
+  email: string;
+  avatarUrl?: string;
+  accountTier: 'free' | 'plus' | 'pro';
+  verified: boolean;
+  memberSince: Date;
 }

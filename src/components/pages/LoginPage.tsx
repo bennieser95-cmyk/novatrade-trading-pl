@@ -6,6 +6,7 @@ import { Card } from '@/components/ui/card'
 import { Checkbox } from '@/components/ui/checkbox'
 import { Eye, EyeSlash, ShieldCheck } from '@phosphor-icons/react'
 import { toast } from 'sonner'
+import { useKV } from '@github/spark/hooks'
 
 interface LoginPageProps {
   onNavigate: (page: PageRoute) => void
@@ -16,11 +17,13 @@ export default function LoginPage({ onNavigate }: LoginPageProps) {
   const [password, setPassword] = useState('')
   const [showPassword, setShowPassword] = useState(false)
   const [rememberMe, setRememberMe] = useState(false)
+  const [, setIsLoggedIn] = useKV<boolean>('is-logged-in', false)
 
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault()
+    setIsLoggedIn(true)
     toast.success('Login erfolgreich!')
-    onNavigate('home')
+    onNavigate('dashboard')
   }
 
   return (

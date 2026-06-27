@@ -13,11 +13,18 @@ Ein vollständiges Multi-Page-Erlebnis mit 9 Hauptseiten, Navigation, Formularen
 ## Essential Features
 
 **Multi-Page Navigation System**
-- Functionality: Vollständige Navigation zwischen 9 Hauptseiten mit konsistenter Header/Footer-Struktur
+- Functionality: Vollständige Navigation zwischen 10 Hauptseiten mit konsistenter Header/Footer-Struktur (inkl. Dashboard)
 - Purpose: Ermöglicht klare Informationsarchitektur und zielgerichtete User Journeys
 - Trigger: Klick auf Navigation-Links im Header oder Footer
 - Progression: Klick auf Link → Sanfter Übergang → Neue Seite lädt → Header/Footer persistent → Content erscheint
 - Success criteria: Alle Seiten sind erreichbar, aktiver Zustand ist sichtbar, Mobile-Menü funktioniert
+
+**User Dashboard with Portfolio Overview**
+- Functionality: Personalisiertes Dashboard mit Portfolio-Übersicht, Transaktionshistorie und Performance-Metriken
+- Purpose: Gibt dem Nutzer einen schnellen Überblick über sein gesamtes Portfolio, aktuelle Entwicklungen und ermöglicht direkten Zugriff auf Kernfunktionen
+- Trigger: Login → Automatische Weiterleitung oder manueller Klick auf "Dashboard" im Header
+- Progression: Login → Dashboard lädt → Hero-Cards zeigen Gesamtwert/Gewinn/Status → Tab-Navigation (Übersicht/Positionen/Transaktionen) → Asset-Cards mit Details → CTAs zu Märkten
+- Success criteria: Portfolio-Wert wird korrekt berechnet, Performance-Indikatoren zeigen +/- korrekt an, alle Tabs funktionieren, Transaktionshistorie ist sortiert
 
 **Live Market Ticker**
 - Functionality: Zeigt Echtzeit-ähnliche Marktdaten für Top-Assets (BTC, ETH, DAX, S&P 500, Gold)
