@@ -107,22 +107,7 @@ export default function Header({ currentPage, onNavigate, isLoggedIn = false }: 
                 </DropdownMenuContent>
               </DropdownMenu>
             </>
-          ) : (
-            <>
-              <Button
-                variant="ghost"
-                onClick={() => handleNavClick('login')}
-              >
-                Login
-              </Button>
-              <Button
-                onClick={() => handleNavClick('register')}
-                className="bg-primary hover:bg-primary/90"
-              >
-                Jetzt starten
-              </Button>
-            </>
-          )}
+          ) : null}
         </div>
 
         <Sheet open={mobileMenuOpen} onOpenChange={setMobileMenuOpen}>
@@ -179,23 +164,7 @@ export default function Header({ currentPage, onNavigate, isLoggedIn = false }: 
                       Abmelden
                     </Button>
                   </>
-                ) : (
-                  <>
-                    <Button
-                      variant="outline"
-                      onClick={() => handleNavClick('login')}
-                      className="w-full"
-                    >
-                      Login
-                    </Button>
-                    <Button
-                      onClick={() => handleNavClick('register')}
-                      className="w-full bg-primary hover:bg-primary/90"
-                    >
-                      Jetzt starten
-                    </Button>
-                  </>
-                )}
+                ) : null}
               </div>
             </div>
           </SheetContent>

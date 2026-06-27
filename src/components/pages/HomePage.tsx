@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react'
+import { useState } from 'react'
 import { PageRoute, MarketTickerItem } from '@/types'
 import { Button } from '@/components/ui/button'
 import { Card } from '@/components/ui/card'
@@ -18,25 +18,20 @@ interface HomePageProps {
 }
 
 export default function HomePage({ onNavigate }: HomePageProps) {
-  const [tickerItems, setTickerItems] = useState<MarketTickerItem[]>([
-    { ticker: 'BTC', name: 'Bitcoin', price: 67234.56, change: 3.45 },
-    { ticker: 'ETH', name: 'Ethereum', price: 3842.21, change: 2.12 },
-    { ticker: 'DAX', name: 'DAX 40', price: 18543.87, change: -0.34 },
-    { ticker: 'S&P 500', name: 'S&P 500', price: 5234.12, change: 0.89 },
-    { ticker: 'GOLD', name: 'Gold', price: 2387.45, change: 1.23 },
-  ])
-
-  useEffect(() => {
-    const interval = setInterval(() => {
-      setTickerItems(prev => prev.map(item => ({
-        ...item,
-        price: item.price + (Math.random() - 0.5) * 10,
-        change: item.change + (Math.random() - 0.5) * 0.1
-      })))
-    }, 3000)
-
-    return () => clearInterval(interval)
-  }, [])
+  const [tickerItems] = useState<MarketTickerItem[]>(() => {
+    const baseItems: MarketTickerItem[] = [
+      { ticker: 'BTC', name: 'Bitcoin', price: 67234.56, change: 3.45 },
+      { ticker: 'ETH', name: 'Ethereum', price: 3842.21, change: 2.12 },
+      { ticker: 'DAX', name: 'DAX 40', price: 18543.87, change: -0.34 },
+      { ticker: 'S&P 500', name: 'S&P 500', price: 5234.12, change: 0.89 },
+      { ticker: 'GOLD', name: 'Gold', price: 2387.45, change: 1.23 },
+    ]
+    return baseItems.map(item => ({
+      ...item,
+      price: item.price + (Math.random() - 0.5) * 10,
+      change: item.change + (Math.random() - 0.5) * 0.1,
+    }))
+  })
 
   const features = [
     {
@@ -112,14 +107,6 @@ export default function HomePage({ onNavigate }: HomePageProps) {
               Bauen Sie Ihr Vermögen auf mit Zugang zu Aktien, ETFs, Krypto und mehr. Für Einsteiger und Profis.
             </p>
             <div className="flex flex-col sm:flex-row gap-4 justify-center">
-              <Button 
-                size="lg" 
-                className="bg-background text-foreground hover:bg-background/90 text-base"
-                onClick={() => onNavigate('register')}
-              >
-                Jetzt starten
-                <ArrowRight className="ml-2" weight="bold" />
-              </Button>
               <Button 
                 size="lg" 
                 variant="outline" 
